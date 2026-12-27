@@ -1,0 +1,801 @@
+[
+  {
+    "id": "REQ-SEC-01",
+    "area": "Security",
+    "risk": "high",
+    "title": "Correct company identity",
+    "acceptance": "The selected company ID and configured display name match the approved sandbox.",
+    "steps": [
+      "GET companies(companyId) with authorized token",
+      "Compare returned ID and display name with approved target"
+    ]
+  },
+  {
+    "id": "REQ-SEC-02",
+    "area": "Security",
+    "risk": "high",
+    "title": "Reject anonymous access",
+    "acceptance": "GET company without a token returns HTTP 401 or 403.",
+    "steps": [
+      "Create an unauthenticated request",
+      "GET companies(companyId)",
+      "Verify 401 or 403; no company data is returned"
+    ]
+  },
+  {
+    "id": "REQ-CUS-01",
+    "area": "Customers",
+    "risk": "medium",
+    "title": "Read customer list",
+    "acceptance": "A bounded customer list has valid GUIDs, numbers and display names; fixture list is nonempty.",
+    "steps": [
+      "GET customers with $select and $top=5",
+      "Validate response schema and presence of fixture records"
+    ]
+  },
+  {
+    "id": "REQ-CUS-02",
+    "area": "Customers",
+    "risk": "high",
+    "title": "Customer lookup consistency",
+    "acceptance": "Exact number filter returns one matching customer and detail lookup returns the same ID/number.",
+    "steps": [
+      "Filter customers using approved synthetic number",
+      "GET customer by returned ID",
+      "Verify list/detail IDs and numbers agree"
+    ]
+  },
+  {
+    "id": "REQ-VEN-01",
+    "area": "Purchasing",
+    "risk": "medium",
+    "title": "Read vendors",
+    "acceptance": "Bounded vendor list respects GUID, number and displayName types.",
+    "steps": [
+      "GET vendors with selected fields",
+      "Verify schema and nonempty seeded records"
+    ]
+  },
+  {
+    "id": "REQ-ITM-01",
+    "area": "Inventory",
+    "risk": "high",
+    "title": "Inventory and price data type",
+    "acceptance": "Inventory and unit price are finite numeric values; no assumption that stock is always positive.",
+    "steps": [
+      "GET items with inventory and unitPrice fields",
+      "Validate schema for a bounded set of seeded items"
+    ]
+  },
+  {
+    "id": "REQ-ITM-02",
+    "area": "Inventory",
+    "risk": "high",
+    "title": "Item lookup consistency",
+    "acceptance": "Exact number filter and item detail agree on ID and number.",
+    "steps": [
+      "Filter on the approved item number",
+      "GET item by its unique ID",
+      "Check list/detail identity"
+    ]
+  },
+  {
+    "id": "REQ-SAL-01",
+    "area": "Sales",
+    "risk": "high",
+    "title": "Sales order totals reconcile",
+    "acceptance": "For the bounded sample, total excluding tax plus tax equals total including tax within CAD 0.02; investigate currency/rounding exceptions.",
+    "steps": [
+      "Read salesOrders with the three total fields",
+      "Compare totals for each returned document without posting anything"
+    ]
+  },
+  {
+    "id": "REQ-PUR-01",
+    "area": "Purchasing",
+    "risk": "high",
+    "title": "Purchase order totals reconcile",
+    "acceptance": "Sample purchase order totals reconcile within 0.02 in the sandbox currency assumptions.",
+    "steps": [
+      "Read purchaseOrders with totals",
+      "Compare net plus tax against gross for each sample"
+    ]
+  },
+  {
+    "id": "REQ-FIN-01",
+    "area": "Finance",
+    "risk": "high",
+    "title": "Sales invoice totals reconcile",
+    "acceptance": "Sample sales invoice totals reconcile within 0.02 in the sandbox currency assumptions.",
+    "steps": [
+      "Read salesInvoices with totals",
+      "Compare net plus tax against gross for each sample"
+    ]
+  },
+  {
+    "id": "REQ-UI-01",
+    "area": "UI Customers",
+    "risk": "medium",
+    "title": "Open Customers list",
+    "acceptance": "Approved target page 22 opens with configured caption and grid in View mode.",
+    "steps": [
+      "Use approved read-only browser session",
+      "Navigate to page 22 in View mode",
+      "Verify URL scope and list landmark"
+    ]
+  },
+  {
+    "id": "REQ-UI-02",
+    "area": "UI Vendors",
+    "risk": "medium",
+    "title": "Open Vendors list",
+    "acceptance": "Approved target page 27 opens with configured caption and grid.",
+    "steps": [
+      "Navigate to page 27 in View mode",
+      "Verify approved tenant/company and visible list landmark"
+    ]
+  },
+  {
+    "id": "REQ-UI-03",
+    "area": "UI Items",
+    "risk": "high",
+    "title": "Open Items list",
+    "acceptance": "Approved target page 31 opens with configured caption and grid.",
+    "steps": [
+      "Navigate to page 31 in View mode",
+      "Verify configured list landmark"
+    ]
+  },
+  {
+    "id": "REQ-UI-04",
+    "area": "UI Sales",
+    "risk": "high",
+    "title": "Open Sales Orders list",
+    "acceptance": "Approved target page 9305 opens with configured caption and grid.",
+    "steps": [
+      "Navigate to page 9305",
+      "Verify approved target and configured list landmark"
+    ]
+  },
+  {
+    "id": "REQ-UI-05",
+    "area": "UI Purchasing",
+    "risk": "medium",
+    "title": "Open Purchase Orders list",
+    "acceptance": "Approved target page 9307 opens with configured caption and grid.",
+    "steps": [
+      "Navigate to page 9307",
+      "Verify approved target and configured list landmark"
+    ]
+  },
+  {
+    "id": "REQ-LOG-01",
+    "area": "Logistics",
+    "risk": "high",
+    "title": "Read salesShipments",
+    "acceptance": "Document ID and number agree between list and detail.",
+    "steps": [
+      "GET salesShipments selecting id and number",
+      "Read the first document by ID and compare both fields"
+    ]
+  },
+  {
+    "id": "REQ-LOG-02",
+    "area": "Logistics",
+    "risk": "high",
+    "title": "Read purchaseReceipts",
+    "acceptance": "Document ID and number agree between list and detail.",
+    "steps": [
+      "GET purchaseReceipts selecting id and number",
+      "Read the first document by ID and compare both fields"
+    ]
+  },
+  {
+    "id": "REQ-UI-06",
+    "area": "Customers",
+    "risk": "medium",
+    "title": "Customers - Find one exact match",
+    "steps": [
+      "Open the approved Customers list in View mode",
+      "Search for the configured synthetic record"
+    ],
+    "acceptance": "Only the exact configured name or item number is shown."
+  },
+  {
+    "id": "REQ-UI-07",
+    "area": "Customers",
+    "risk": "medium",
+    "title": "Customers - Show an empty result",
+    "steps": [
+      "Open the approved Customers list in View mode",
+      "Search for a nonexistent identifier"
+    ],
+    "acceptance": "Empty state is visible and no records remain."
+  },
+  {
+    "id": "REQ-UI-08",
+    "area": "Customers",
+    "risk": "medium",
+    "title": "Customers - Clear a search filter",
+    "steps": [
+      "Open the approved Customers list in View mode",
+      "Search for a nonexistent identifier",
+      "Clear the search"
+    ],
+    "acceptance": "Search is empty and multiple records return."
+  },
+  {
+    "id": "REQ-UI-09",
+    "area": "Vendors",
+    "risk": "medium",
+    "title": "Vendors - Find one exact match",
+    "steps": [
+      "Open the approved Vendors list in View mode",
+      "Search for the configured synthetic record"
+    ],
+    "acceptance": "Only the exact configured name or item number is shown."
+  },
+  {
+    "id": "REQ-UI-10",
+    "area": "Vendors",
+    "risk": "medium",
+    "title": "Vendors - Show an empty result",
+    "steps": [
+      "Open the approved Vendors list in View mode",
+      "Search for a nonexistent identifier"
+    ],
+    "acceptance": "Empty state is visible and no records remain."
+  },
+  {
+    "id": "REQ-UI-11",
+    "area": "Vendors",
+    "risk": "medium",
+    "title": "Vendors - Clear a search filter",
+    "steps": [
+      "Open the approved Vendors list in View mode",
+      "Search for a nonexistent identifier",
+      "Clear the search"
+    ],
+    "acceptance": "Search is empty and multiple records return."
+  },
+  {
+    "id": "REQ-UI-12",
+    "area": "Items",
+    "risk": "medium",
+    "title": "Items - Find one exact match",
+    "steps": [
+      "Open the approved Items list in View mode",
+      "Search for the configured synthetic record"
+    ],
+    "acceptance": "Only the exact configured name or item number is shown."
+  },
+  {
+    "id": "REQ-UI-13",
+    "area": "Items",
+    "risk": "medium",
+    "title": "Items - Show an empty result",
+    "steps": [
+      "Open the approved Items list in View mode",
+      "Search for a nonexistent identifier"
+    ],
+    "acceptance": "Empty state is visible and no records remain."
+  },
+  {
+    "id": "REQ-UI-14",
+    "area": "Items",
+    "risk": "medium",
+    "title": "Items - Clear a search filter",
+    "steps": [
+      "Open the approved Items list in View mode",
+      "Search for a nonexistent identifier",
+      "Clear the search"
+    ],
+    "acceptance": "Search is empty and multiple records return."
+  },
+  {
+    "id": "REQ-UI-15",
+    "area": "Items",
+    "risk": "high",
+    "title": "Items - Verify inventory and unit price",
+    "steps": [
+      "Open the approved Items list in View mode",
+      "Search for the configured synthetic record"
+    ],
+    "acceptance": "Stock and unit price are numeric in French Canadian format. Price is nonnegative."
+  },
+  {
+    "id": "REQ-UI-16",
+    "area": "Sales orders",
+    "risk": "medium",
+    "title": "Sales orders - Document identity",
+    "steps": [
+      "Open Sales orders in View mode",
+      "Check up to three visible records"
+    ],
+    "acceptance": "Unique document numbers and populated party IDs and names. Verify order status or numeric print count for posted records."
+  },
+  {
+    "id": "REQ-UI-17",
+    "area": "Purchase orders",
+    "risk": "medium",
+    "title": "Purchase orders - Document identity",
+    "steps": [
+      "Open Purchase orders in View mode",
+      "Check up to three visible records"
+    ],
+    "acceptance": "Unique document numbers and populated party IDs and names. Verify order status or numeric print count for posted records."
+  },
+  {
+    "id": "REQ-UI-18",
+    "area": "Posted sales invoices",
+    "risk": "medium",
+    "title": "Posted sales invoices - Document identity",
+    "steps": [
+      "Open Posted sales invoices in View mode",
+      "Check up to three visible records"
+    ],
+    "acceptance": "Unique document numbers and populated party IDs and names. Verify order status or numeric print count for posted records."
+  },
+  {
+    "id": "REQ-UI-19",
+    "area": "Posted purchase invoices",
+    "risk": "medium",
+    "title": "Posted purchase invoices - Document identity",
+    "steps": [
+      "Open Posted purchase invoices in View mode",
+      "Check up to three visible records"
+    ],
+    "acceptance": "Unique document numbers and populated party IDs and names. Verify order status or numeric print count for posted records."
+  },
+  {
+    "id": "REQ-UI-20",
+    "area": "Posted sales shipments",
+    "risk": "medium",
+    "title": "Posted sales shipments - Document identity",
+    "steps": [
+      "Open Posted sales shipments in View mode",
+      "Check up to three visible records"
+    ],
+    "acceptance": "Unique document numbers and populated party IDs and names. Verify order status or numeric print count for posted records."
+  },
+  {
+    "id": "REQ-UI-21",
+    "area": "Posted purchase receipts",
+    "risk": "medium",
+    "title": "Posted purchase receipts - Document identity",
+    "steps": [
+      "Open Posted purchase receipts in View mode",
+      "Check up to three visible records"
+    ],
+    "acceptance": "Unique document numbers and populated party IDs and names. Verify order status or numeric print count for posted records."
+  },
+  {
+    "id": "REQ-UI-22",
+    "area": "Sales orders",
+    "risk": "medium",
+    "title": "Sales orders - Search consistency",
+    "steps": [
+      "Open Sales orders in View mode",
+      "Search for the first document number, compare its fields, then clear search"
+    ],
+    "acceptance": "One exact match with unchanged displayed fields. Multiple records return after reset."
+  },
+  {
+    "id": "REQ-UI-23",
+    "area": "Purchase orders",
+    "risk": "medium",
+    "title": "Purchase orders - Search consistency",
+    "steps": [
+      "Open Purchase orders in View mode",
+      "Search for the first document number, compare its fields, then clear search"
+    ],
+    "acceptance": "One exact match with unchanged displayed fields. Multiple records return after reset."
+  },
+  {
+    "id": "REQ-UI-24",
+    "area": "Posted sales invoices",
+    "risk": "medium",
+    "title": "Posted sales invoices - Search consistency",
+    "steps": [
+      "Open Posted sales invoices in View mode",
+      "Search for the first document number, compare its fields, then clear search"
+    ],
+    "acceptance": "One exact match with unchanged displayed fields. Multiple records return after reset."
+  },
+  {
+    "id": "REQ-UI-25",
+    "area": "Posted purchase invoices",
+    "risk": "medium",
+    "title": "Posted purchase invoices - Search consistency",
+    "steps": [
+      "Open Posted purchase invoices in View mode",
+      "Search for the first document number, compare its fields, then clear search"
+    ],
+    "acceptance": "One exact match with unchanged displayed fields. Multiple records return after reset."
+  },
+  {
+    "id": "REQ-UI-26",
+    "area": "Posted sales shipments",
+    "risk": "medium",
+    "title": "Posted sales shipments - Search consistency",
+    "steps": [
+      "Open Posted sales shipments in View mode",
+      "Search for the first document number, compare its fields, then clear search"
+    ],
+    "acceptance": "One exact match with unchanged displayed fields. Multiple records return after reset."
+  },
+  {
+    "id": "REQ-UI-27",
+    "area": "Posted purchase receipts",
+    "risk": "medium",
+    "title": "Posted purchase receipts - Search consistency",
+    "steps": [
+      "Open Posted purchase receipts in View mode",
+      "Search for the first document number, compare its fields, then clear search"
+    ],
+    "acceptance": "One exact match with unchanged displayed fields. Multiple records return after reset."
+  },
+  {
+    "id": "REQ-UI-28",
+    "area": "Sales orders",
+    "risk": "high",
+    "title": "Sales orders - Dates and amounts",
+    "steps": [
+      "Open Sales orders in View mode",
+      "Check up to three document or due dates and both displayed amounts"
+    ],
+    "acceptance": "Valid ISO dates and French Canadian amounts with two decimal places."
+  },
+  {
+    "id": "REQ-UI-29",
+    "area": "Purchase orders",
+    "risk": "high",
+    "title": "Purchase orders - Dates and amounts",
+    "steps": [
+      "Open Purchase orders in View mode",
+      "Check up to three document or due dates and both displayed amounts"
+    ],
+    "acceptance": "Valid ISO dates and French Canadian amounts with two decimal places."
+  },
+  {
+    "id": "REQ-UI-30",
+    "area": "Posted sales invoices",
+    "risk": "high",
+    "title": "Posted sales invoices - Dates and amounts",
+    "steps": [
+      "Open Posted sales invoices in View mode",
+      "Check up to three document or due dates and both displayed amounts"
+    ],
+    "acceptance": "Valid ISO dates and French Canadian amounts with two decimal places."
+  },
+  {
+    "id": "REQ-UI-31",
+    "area": "Posted purchase invoices",
+    "risk": "high",
+    "title": "Posted purchase invoices - Dates and amounts",
+    "steps": [
+      "Open Posted purchase invoices in View mode",
+      "Check up to three document or due dates and both displayed amounts"
+    ],
+    "acceptance": "Valid ISO dates and French Canadian amounts with two decimal places."
+  },
+  {
+    "id": "REQ-UI-32",
+    "area": "Sales orders",
+    "risk": "medium",
+    "title": "Sales orders - Unknown document",
+    "steps": [
+      "Open Sales orders in View mode",
+      "Search for a nonexistent reference and clear it afterwards"
+    ],
+    "acceptance": "No document rows remain. Multiple rows return after reset."
+  },
+  {
+    "id": "REQ-UI-33",
+    "area": "Purchase orders",
+    "risk": "medium",
+    "title": "Purchase orders - Unknown document",
+    "steps": [
+      "Open Purchase orders in View mode",
+      "Search for a nonexistent reference and clear it afterwards"
+    ],
+    "acceptance": "No document rows remain. Multiple rows return after reset."
+  },
+  {
+    "id": "REQ-UI-34",
+    "area": "Posted sales invoices",
+    "risk": "medium",
+    "title": "Posted sales invoices - Unknown document",
+    "steps": [
+      "Open Posted sales invoices in View mode",
+      "Search for a nonexistent reference and clear it afterwards"
+    ],
+    "acceptance": "No document rows remain. Multiple rows return after reset."
+  },
+  {
+    "id": "REQ-UI-35",
+    "area": "Posted purchase invoices",
+    "risk": "medium",
+    "title": "Posted purchase invoices - Unknown document",
+    "steps": [
+      "Open Posted purchase invoices in View mode",
+      "Search for a nonexistent reference and clear it afterwards"
+    ],
+    "acceptance": "No document rows remain. Multiple rows return after reset."
+  },
+  {
+    "id": "REQ-UI-36",
+    "area": "Posted sales shipments",
+    "risk": "medium",
+    "title": "Posted sales shipments - Unknown document",
+    "steps": [
+      "Open Posted sales shipments in View mode",
+      "Search for a nonexistent reference and clear it afterwards"
+    ],
+    "acceptance": "No document rows remain. Multiple rows return after reset."
+  },
+  {
+    "id": "REQ-UI-37",
+    "area": "Posted purchase receipts",
+    "risk": "medium",
+    "title": "Posted purchase receipts - Unknown document",
+    "steps": [
+      "Open Posted purchase receipts in View mode",
+      "Search for a nonexistent reference and clear it afterwards"
+    ],
+    "acceptance": "No document rows remain. Multiple rows return after reset."
+  },
+  {
+    "id": "REQ-UI-38",
+    "area": "Sales orders",
+    "risk": "medium",
+    "title": "Sales orders - Last rendered record",
+    "steps": [
+      "Open Sales orders in View mode",
+      "Find the last currently rendered document by its number and clear search"
+    ],
+    "acceptance": "One exact record returns with the original party and fields."
+  },
+  {
+    "id": "REQ-UI-39",
+    "area": "Purchase orders",
+    "risk": "medium",
+    "title": "Purchase orders - Last rendered record",
+    "steps": [
+      "Open Purchase orders in View mode",
+      "Find the last currently rendered document by its number and clear search"
+    ],
+    "acceptance": "One exact record returns with the original party and fields."
+  },
+  {
+    "id": "REQ-UI-40",
+    "area": "Posted sales invoices",
+    "risk": "medium",
+    "title": "Posted sales invoices - Last rendered record",
+    "steps": [
+      "Open Posted sales invoices in View mode",
+      "Find the last currently rendered document by its number and clear search"
+    ],
+    "acceptance": "One exact record returns with the original party and fields."
+  },
+  {
+    "id": "REQ-UI-41",
+    "area": "Posted purchase invoices",
+    "risk": "medium",
+    "title": "Posted purchase invoices - Last rendered record",
+    "steps": [
+      "Open Posted purchase invoices in View mode",
+      "Find the last currently rendered document by its number and clear search"
+    ],
+    "acceptance": "One exact record returns with the original party and fields."
+  },
+  {
+    "id": "REQ-UI-42",
+    "area": "Posted sales shipments",
+    "risk": "medium",
+    "title": "Posted sales shipments - Last rendered record",
+    "steps": [
+      "Open Posted sales shipments in View mode",
+      "Find the last currently rendered document by its number and clear search"
+    ],
+    "acceptance": "One exact record returns with the original party and fields."
+  },
+  {
+    "id": "REQ-UI-43",
+    "area": "Posted purchase receipts",
+    "risk": "medium",
+    "title": "Posted purchase receipts - Last rendered record",
+    "steps": [
+      "Open Posted purchase receipts in View mode",
+      "Find the last currently rendered document by its number and clear search"
+    ],
+    "acceptance": "One exact record returns with the original party and fields."
+  },
+  {
+    "id": "REQ-UI-44",
+    "area": "Sales orders",
+    "risk": "medium",
+    "title": "Sales orders - Replace a search",
+    "steps": [
+      "Open Sales orders in View mode",
+      "Search the first then second document number without clearing between queries"
+    ],
+    "acceptance": "Only the second document remains with its original fields. Clear search afterwards."
+  },
+  {
+    "id": "REQ-UI-45",
+    "area": "Purchase orders",
+    "risk": "medium",
+    "title": "Purchase orders - Replace a search",
+    "steps": [
+      "Open Purchase orders in View mode",
+      "Search the first then second document number without clearing between queries"
+    ],
+    "acceptance": "Only the second document remains with its original fields. Clear search afterwards."
+  },
+  {
+    "id": "REQ-UI-46",
+    "area": "Posted sales invoices",
+    "risk": "medium",
+    "title": "Posted sales invoices - Replace a search",
+    "steps": [
+      "Open Posted sales invoices in View mode",
+      "Search the first then second document number without clearing between queries"
+    ],
+    "acceptance": "Only the second document remains with its original fields. Clear search afterwards."
+  },
+  {
+    "id": "REQ-UI-47",
+    "area": "Posted purchase invoices",
+    "risk": "medium",
+    "title": "Posted purchase invoices - Replace a search",
+    "steps": [
+      "Open Posted purchase invoices in View mode",
+      "Search the first then second document number without clearing between queries"
+    ],
+    "acceptance": "Only the second document remains with its original fields. Clear search afterwards."
+  },
+  {
+    "id": "REQ-UI-48",
+    "area": "Posted sales shipments",
+    "risk": "medium",
+    "title": "Posted sales shipments - Replace a search",
+    "steps": [
+      "Open Posted sales shipments in View mode",
+      "Search the first then second document number without clearing between queries"
+    ],
+    "acceptance": "Only the second document remains with its original fields. Clear search afterwards."
+  },
+  {
+    "id": "REQ-UI-49",
+    "area": "Posted purchase receipts",
+    "risk": "medium",
+    "title": "Posted purchase receipts - Replace a search",
+    "steps": [
+      "Open Posted purchase receipts in View mode",
+      "Search the first then second document number without clearing between queries"
+    ],
+    "acceptance": "Only the second document remains with its original fields. Clear search afterwards."
+  },
+  {
+    "id": "REQ-UI-50",
+    "area": "Sales orders",
+    "risk": "high",
+    "title": "Sales orders - Gross amount check",
+    "steps": [
+      "Open Sales orders in View mode",
+      "Compare net and gross in cents on up to three positive sample documents"
+    ],
+    "acceptance": "For this ordinary nonnegative-tax fixture, positive net amounts do not exceed gross. At least one positive case required."
+  },
+  {
+    "id": "REQ-UI-51",
+    "area": "Purchase orders",
+    "risk": "high",
+    "title": "Purchase orders - Gross amount check",
+    "steps": [
+      "Open Purchase orders in View mode",
+      "Compare net and gross in cents on up to three positive sample documents"
+    ],
+    "acceptance": "For this ordinary nonnegative-tax fixture, positive net amounts do not exceed gross. At least one positive case required."
+  },
+  {
+    "id": "REQ-UI-52",
+    "area": "Posted sales invoices",
+    "risk": "high",
+    "title": "Posted sales invoices - Gross amount check",
+    "steps": [
+      "Open Posted sales invoices in View mode",
+      "Compare net and gross in cents on up to three positive sample documents"
+    ],
+    "acceptance": "For this ordinary nonnegative-tax fixture, positive net amounts do not exceed gross. At least one positive case required."
+  },
+  {
+    "id": "REQ-UI-53",
+    "area": "Posted purchase invoices",
+    "risk": "high",
+    "title": "Posted purchase invoices - Gross amount check",
+    "steps": [
+      "Open Posted purchase invoices in View mode",
+      "Compare net and gross in cents on up to three positive sample documents"
+    ],
+    "acceptance": "For this ordinary nonnegative-tax fixture, positive net amounts do not exceed gross. At least one positive case required."
+  },
+  {
+    "id": "REQ-UI-54",
+    "area": "Posted sales invoices",
+    "risk": "high",
+    "title": "Posted sales invoices - Open balance bounds",
+    "steps": [
+      "Open Posted sales invoices in View mode",
+      "Compare open balance with gross on up to three ordinary positive invoices"
+    ],
+    "acceptance": "Open balance lies between zero and gross inclusive in the same currency. At least one positive invoice required."
+  },
+  {
+    "id": "REQ-UI-55",
+    "area": "Posted purchase invoices",
+    "risk": "high",
+    "title": "Posted purchase invoices - Open balance bounds",
+    "steps": [
+      "Open Posted purchase invoices in View mode",
+      "Compare open balance with gross on up to three ordinary positive invoices"
+    ],
+    "acceptance": "Open balance lies between zero and gross inclusive in the same currency. At least one positive invoice required."
+  },
+  {
+    "id": "REQ-UI-56",
+    "area": "Customers",
+    "risk": "medium",
+    "title": "Customers - Case insensitive lookup",
+    "steps": [
+      "Open Customers in View mode",
+      "Search the lowercase fixture and clear it afterwards"
+    ],
+    "acceptance": "One exact match retains original capitalization."
+  },
+  {
+    "id": "REQ-UI-57",
+    "area": "Vendors",
+    "risk": "medium",
+    "title": "Vendors - Case insensitive lookup",
+    "steps": [
+      "Open Vendors in View mode",
+      "Search the lowercase fixture and clear it afterwards"
+    ],
+    "acceptance": "One exact match retains original capitalization."
+  },
+  {
+    "id": "REQ-UI-58",
+    "area": "Items",
+    "risk": "medium",
+    "title": "Items - Case insensitive lookup",
+    "steps": [
+      "Open Items in View mode",
+      "Search the lowercase fixture and clear it afterwards"
+    ],
+    "acceptance": "One exact match retains original capitalization."
+  },
+  {
+    "id": "REQ-UI-59",
+    "area": "Items",
+    "risk": "medium",
+    "title": "Items - Unit cost",
+    "steps": [
+      "Open Items in View mode",
+      "Find the configured inventory item and read unit cost"
+    ],
+    "acceptance": "The sample cost is numeric and nonnegative in French Canadian format. Clear search."
+  },
+  {
+    "id": "REQ-UI-60",
+    "area": "Items",
+    "risk": "medium",
+    "title": "Items - Base unit and description",
+    "steps": [
+      "Open Items in View mode",
+      "Find the configured item by number"
+    ],
+    "acceptance": "The description and base unit are populated on that item. Clear search."
+  }
+]

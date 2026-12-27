@@ -1,0 +1,10 @@
+{
+ "locale":"en",
+ "pages":[
+  {"id":22,"key":"customers","caption":"Customers","req":"REQ-UI-01","caseId":"BC011"},
+  {"id":27,"key":"vendors","caption":"Vendors","req":"REQ-UI-02","caseId":"BC012"},
+  {"id":31,"key":"items","caption":"Items","req":"REQ-UI-03","caseId":"BC013"},
+  {"id":9305,"key":"salesOrders","caption":"Sales Orders","req":"REQ-UI-04","caseId":"BC014"},
+  {"id":9307,"key":"purchaseOrders","caption":"Purchase Orders","req":"REQ-UI-05","caseId":"BC015"}
+ ]
+}

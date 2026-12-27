@@ -1,0 +1,29 @@
+{
+  "name": "d365-businesscentral-ai-powered-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --env-file-if-exists=.env scripts/run.ts contract",
+    "typecheck": "tsc --noEmit",
+    "test:cronus:ui": "node --env-file-if-exists=.env scripts/run.ts cronus-ui",
+    "test:live:ui": "node --env-file-if-exists=.env scripts/run.ts live-ui",
+    "auth:ui": "node --env-file-if-exists=.env scripts/ui-auth.ts",
+    "ai:generate": "node --env-file-if-exists=.env scripts/generate.ts",
+    "report": "node --env-file-if-exists=.env scripts/report.ts",
+    "test:contract:defect": "node --env-file-if-exists=.env scripts/run.ts contract-fault",
+    "dashboard:check": "node scripts/check-dashboard.ts",
+    "dashboard": "node scripts/dashboard.ts",
+    "ai:review": "node --env-file-if-exists=.env scripts/review.ts",
+    "resume": "node --env-file-if-exists=.env scripts/enrich.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.19.0",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}

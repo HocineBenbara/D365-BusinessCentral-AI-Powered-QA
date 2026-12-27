@@ -1,0 +1,23 @@
+import {readJson,requirements,validateScenarios,generate,writeJson,mode,requirement} from '../src/ai.ts';
+import {isDeepStrictEqual} from 'node:util';
+import {z} from 'zod';
+import path from 'node:path';
+import {enrich} from './enrich.ts';
+const source=path.resolve(process.argv[2]||'.');
+if(path.dirname(source)!==path.resolve('Test_Results')||mode()!=='llm')throw Error('Expected previous local LLM run');
+const prior=z.array(requirement).parse(await readJson(path.join(source,'requirements.json')));
+const cached=z.object({mode:z.literal('llm'),model:z.string(),cases:z.array(z.unknown())}).parse(await readJson(path.join(source,'scenario-proposals.json')));
+if(cached.model!==process.env.AI_MODEL)throw Error('Model mismatch');
+const old=validateScenarios(cached.cases,prior);
+const dest=process.argv[3]?path.resolve(process.argv[3]):undefined;
+if(dest&&(path.dirname(dest)!==path.resolve('Test_Results')||dest===source))throw Error('Expected a different local run');
+const all=dest?z.array(requirement).parse(await readJson(path.join(dest,'requirements.json'))):await requirements();
+const unchanged=all.filter(r=>prior.some(p=>isDeepStrictEqual(p,r)));
+const reuse=old.filter(c=>unchanged.some(r=>r.id===c.requirementId));
+const pending=all.filter(r=>!unchanged.includes(r));
+const fresh=pending.length?await generate('.generated/new-proposals.json',pending):{cases:[]};
+const cases=validateScenarios([...reuse,...fresh.cases],all).sort((a,b)=>a.priority.localeCompare(b.priority));
+await writeJson(dest?path.join(dest,'scenario-proposals.json'):'.generated/combined-proposals.json',{mode:'llm',model:cached.model,review:'pending-human-review',reusedFrom:path.basename(source),reusedCount:reuse.length,cases});
+console.log('Reused',reuse.length,'Generated',fresh.cases.length);
+
+if(dest&&!await enrich(dest))process.exitCode=1;
